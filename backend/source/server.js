@@ -6,7 +6,12 @@ const routes = require('./routes.js');
 
 const app = express();
 const server = require('http').Server(app);
-const io = require('socket.io')(server);
+const io = require('socket.io')(server, {
+	cors: {
+		origin: '*',
+		methods: ['GET', 'POST'],
+	},
+});
 
 const connectedUsers = {};
 
@@ -16,9 +21,7 @@ io.on('connection', (socket) => {
 	console.log('Client connectet:', user);
 });
 
-mongoose.connect('mongodb...', {
-	useNewUrlParser: true,
-});
+mongoose.connect('mongodb...');
 
 app.use((req, res, next) => {
 	req.io = io;
